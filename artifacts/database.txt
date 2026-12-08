@@ -1,0 +1,12 @@
+SQLite 3.50.4
+
+CREATE TABLE users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL
+);
+
+SELECT id, username, password_hash FROM users;
+id = 1
+username = demo
+password_hash = pbkdf2-sha256$600000$9d66d4e61c8703b80e8f4d267921b463$0436763ba4030af3e9673d5f890f3ea48fa419783c51e536a124e3c12a03ca00

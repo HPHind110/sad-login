@@ -1,0 +1,40 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.15, pytest-9.2.0, pluggy-1.7.0 -- .\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: .
+plugins: anyio-4.16.0
+collecting ... collected 25 items
+
+tests/test_login.py::test_tc01_valid PASSED                              [  4%]
+tests/test_login.py::test_tc02_rejected[a-wrong-password] PASSED         [  8%]
+tests/test_login.py::test_tc02_rejected[b-unknown-user] PASSED           [ 12%]
+tests/test_login.py::test_tc02_dummy_hash[True] PASSED                   [ 16%]
+tests/test_login.py::test_tc02_dummy_hash[False] PASSED                  [ 20%]
+tests/test_login.py::test_tc03_incomplete[a-missing] PASSED              [ 24%]
+tests/test_login.py::test_tc03_incomplete[b-missing] PASSED              [ 28%]
+tests/test_login.py::test_tc03_incomplete[c-missing] PASSED              [ 32%]
+tests/test_login.py::test_tc03_incomplete[a-empty] PASSED                [ 36%]
+tests/test_login.py::test_tc03_incomplete[b-empty] PASSED                [ 40%]
+tests/test_login.py::test_tc03_incomplete[c-empty] PASSED                [ 44%]
+tests/test_login.py::test_tc03_incomplete[whitespace] PASSED             [ 48%]
+tests/test_login.py::test_tc04_home_requires_session PASSED              [ 52%]
+tests/test_login.py::test_tc05_refresh_and_authenticated_login PASSED    [ 56%]
+tests/test_login.py::test_tc06_storage PASSED                            [ 60%]
+tests/test_login.py::test_tc06_malformed_hash[invalid] PASSED            [ 64%]
+tests/test_login.py::test_tc06_malformed_hash[pbkdf2-sha256$600000$zz$ff] PASSED [ 68%]
+tests/test_login.py::test_tc06_malformed_hash[pbkdf2-sha256$600000$00$00] PASSED [ 72%]
+tests/test_login.py::test_tc06_malformed_hash[old$999999999$00$ff] PASSED [ 76%]
+tests/test_login.py::test_tc07_form PASSED                               [ 80%]
+tests/test_login.py::test_tc08_literal_username PASSED                   [ 84%]
+tests/test_login.py::test_tc09_retry[-400] PASSED                        [ 88%]
+tests/test_login.py::test_tc09_retry[wrong123-401] PASSED                [ 92%]
+tests/test_login.py::test_tc10_tampered_cookie PASSED                    [ 96%]
+tests/test_login.py::test_password_spaces_preserved PASSED               [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  .\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 25 passed, 1 warning in 28.55s ========================
