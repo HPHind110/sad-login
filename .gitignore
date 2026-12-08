@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.db
+*.db-*
+.env
+work/
+outputs/
+*.docx
+*.zip
+*.sqlite
+*.sqlite3
+.env.*
+*.pem
+*.key
+CODEX_TASK_Login.md
